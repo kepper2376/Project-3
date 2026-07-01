@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Project 3 Report</title>
+</head>
+<body>
+  <h1>Shepherd's Gate Health Cooperative Authentication Risk Report</h1>
+
+  <h2>Executive Summary</h2>
+  <p>
+    Shepherd's Gate should treat identity misuse as an active operational risk, not a distant technical concern.
+    The authentication review found signs of account takeover, off-hours administrator use, password spraying,
+    brute-force login attempts, and a privilege escalation event. These are the same failure modes that let an
+    attacker turn a stolen password or convincing synthetic video call into access to money, records, or systems.
+  </p>
+  <p>
+    I recommend running the tuned detector daily, sending administrator and privilege-change alerts to immediate
+    review, and adding out-of-band approval for any payment, vendor, payroll, or access change requested through
+    voice or video. The detector is intentionally sensitive to high-impact events while avoiding a known false
+    positive pattern in ordinary domestic travel.
+  </p>
+
+  <h2>What Was Monitored</h2>
+  <p>
+    The review used the authentication log fields available to the identity administrator: time, user, event type,
+    result, role, source geography, and source IP address. The detector looked for four categories of behavior:
+    impossible travel, off-hours administrator activity, repeated failed logins, broad password-spray attempts,
+    and successful assignment of administrator rights to a user account.
+  </p>
+
+  <h2>Tuning Decision</h2>
+  <p>
+    The final configuration used these settings: impossible-travel threshold of 5,000 km/h, business hours of
+    8:00 a.m. through 5:59 p.m., six failed logins against one account within 30 minutes for brute force, and
+    failed logins against five different accounts from one source IP within 30 minutes for password spraying.
+  </p>
+  <p>
+    The impossible-travel setting was raised from the starter value because the lower value flagged a domestic
+    executive travel pattern that the labeled set did not treat as malicious. A lower threshold would create one
+    unnecessary investigation in this small log; scaled across a clinic network, that kind of noise trains staff
+    to discount alerts. The higher threshold still catches the extreme Chicago-to-Lagos login in 11 minutes,
+    which is not plausible human travel and requires immediate review.
+  </p>
+  <p>
+    The named tradeoff is alert fatigue versus missed compromise. A lower travel threshold catches more unusual
+    movement, but it also creates noise from domestic travel, VPN changes, or executive travel patterns. A higher
+    threshold accepts that some unusual-but-possible movement may not alert, while preserving attention for events
+    that are physically impossible or paired with other risky behavior.
+  </p>
+  <p>
+    The failed-login settings separate two different risks. Six rapid failures against one account points to a
+    direct brute-force attempt. Five different users failing from the same source IP points to password spraying.
+    Those thresholds are low enough for a small healthcare cooperative because a successful credential attack
+    could expose patient records or create a path to fraudulent financial approval.
+  </p>
+
+  <h2>Findings</h2>
+  <p>
+    The tuned detector found all 10 known malicious events in the labeled set and did not flag any clean event.
+    The alert list included one impossible-travel login, two off-hours administrator events, one brute-force
+    cluster, five password-spray targets, and one privilege escalation event.
+  </p>
+  <p>
+    The highest-risk sequence is the mcompton activity. The account logged in from Chicago, then appeared in
+    Lagos 11 minutes later, and the next morning received administrator privileges. That pattern should be treated
+    as a likely account compromise until proven otherwise.
+  </p>
+  <p>
+    The off-hours administrator activity by admin_jdoe also deserves immediate attention because it included a
+    successful login and role assignment at 10:47 p.m. and 10:48 p.m. Administrator changes outside the normal
+    window should be presumed risky unless they match an approved maintenance record.
+  </p>
+
+  <h2>Recommended Controls</h2>
+  <p>
+    First, require phishing-resistant multifactor authentication for administrators, billing staff, executives,
+    and AI agent owners. Passwords and ordinary push approvals are not enough when attackers can imitate voices,
+    faces, and urgent business context.
+  </p>
+  <p>
+    Second, require out-of-band confirmation for payment, vendor, payroll, bank-account, and privileged-access
+    changes. A video call or voice call should never be the only approval channel. The confirmation should use a
+    known internal number, ticket, or approval workflow, not contact information supplied in the request.
+  </p>
+  <p>
+    Third, create a daily identity review queue. The queue should prioritize off-hours administrator actions,
+    role assignments, impossible travel, and spray activity from a single IP. Service accounts such as backup jobs
+    should have documented baselines so normal overnight automation does not dilute attention.
+  </p>
+
+  <h2>CISO Memo</h2>
+  <p>
+    The operational decision for Shepherd's Gate is to tune the detector toward high-confidence identity compromise
+    instead of maximum sensitivity. The main tradeoff is that a very sensitive detector creates more false positives,
+    which costs analyst time and makes staff less likely to trust alerts. The chosen configuration keeps the queue
+    small while still catching the events most likely to create patient-record exposure, fraudulent payments, or
+    unauthorized administrator access.
+  </p>
+
+  <h2>Deepfake Playbook</h2>
+  <p>
+    For synthetic voice or video requests, Shepherd's Gate should use out-of-band controls before acting. Payment
+    changes, vendor changes, payroll changes, bank-account updates, administrator access, and emergency exceptions
+    must be confirmed through a separate trusted channel such as an internal ticket, a known phone number from the
+    directory, or a pre-approved executive approval workflow. Staff should not rely on caller ID, meeting links,
+    voice likeness, or video appearance as proof of identity.
+  </p>
+
+  <h2>AI Usage Disclosure</h2>
+  <p>
+    Codex was used as directed by the instructor to generate the detector code, tuned configuration, labeled
+    output, and report draft for this assignment.
+  </p>
+</body>
+</html>

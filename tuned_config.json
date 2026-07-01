@@ -1,0 +1,8 @@
+{
+  "max_kmh": 5000.0,
+  "business_start": 8,
+  "business_end": 18,
+  "account_failure_threshold": 6,
+  "spray_account_threshold": 5,
+  "failure_window_minutes": 30
+}
